@@ -14,10 +14,10 @@
   body { margin: 0; font: 600 1rem system-ui, sans-serif; }
   main {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto minmax(0, 1.4fr) minmax(0, 1fr);
     justify-items: center;
-    gap: clamp(.7rem, 2.5vmin, 2rem) clamp(.4rem, 3vw, 4rem);
+    gap: clamp(.65rem, 2vmin, 1.6rem) clamp(.5rem, 1.75vw, 2rem);
     width: 100%;
     min-height: 100dvh;
     padding: 3vmin clamp(.75rem, 4vw, 5rem);
@@ -36,26 +36,35 @@
     margin: 0;
     width: 100%;
     min-width: 0;
-    padding: clamp(.65rem, 3vmin, 2.5rem) .4rem;
+    padding: clamp(.65rem, 2.5vmin, 2rem) .45rem;
     border: 1px solid #d6bd8a3b;
     background: #151218a6;
     text-align: center;
   }
-  .next-cue {
+  /* Manila is the featured clock throughout the event. */
+  .manila-clock {
+    grid-column: 1 / -1;
     border-color: #d9ad69;
     background: radial-gradient(ellipse at center, #3b281c, #1b1516 82%);
     box-shadow: inset 0 0 2.2rem #d9ad6926;
   }
-  .next-cue .digits { color: #ffdc9b; text-shadow: 0 0 .5em #dcb06e55; }
+  .manila-clock .digits {
+    color: #ffdc9b;
+    text-shadow: 0 0 .5em #dcb06e55;
+    font-size: clamp(2rem, min(10vw, 14vh), 9rem);
+  }
+  .manila-clock figcaption {
+    color: #ffdc9b;
+    font-size: clamp(.8rem, 2.6vmin, 1.9rem);
+  }
   .digits {
     display: block;
     color: #f8eed9;
-    font: 500 clamp(.8rem, min(5.1vw, 9vh), 6rem)/1.15 "Lulo Clean", system-ui, sans-serif;
+    font: 500 clamp(.85rem, min(3.7vw, 6.5vh), 4.6rem)/1.15 "Lulo Clean", system-ui, sans-serif;
     font-variant-numeric: lining-nums tabular-nums;
     white-space: nowrap;
   }
   .fireworks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
-  .next-cue figcaption { color: #ffdc9b; }
   figcaption { margin-top: .4em; font: 500 clamp(.58rem, 1.8vmin, 1.35rem) "Lulo Clean", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
   .confetti {
     position: fixed;
@@ -83,20 +92,25 @@
     .confetti span { top: var(--rest-top); animation: none; transform: rotate(var(--angle)); }
   }
   /* Logo: replace nobu-logo.png with your own file or URL. */
-.event-logo {
+  .event-logo {
     display: grid;
     place-items: center;
     width: clamp(110px, 15vw, 230px);
     height: auto;
-    margin: 0 auto 20px;
-}
-
-.event-logo img {
-    display: block;
+    margin: 0 auto clamp(.4rem, 1.2vmin, .9rem);
+  }
+  .event-logo img { display: block; width: 100%; height: auto; object-fit: contain; }
+  .event-logo [hidden] { display: none !important; }
+  .logo-placeholder {
+    display: grid;
+    place-items: center;
     width: 100%;
-    height: auto;
-    object-fit: contain;
-}
+    min-height: clamp(34px, 7vmin, 76px);
+    border: 1px dashed #d6bd8a80;
+    color: #d6bd8a;
+    font: 600 clamp(.55rem, 1.25vmin, .95rem)/1.2 system-ui, sans-serif;
+    letter-spacing: .12em;
+  }
   figcaption {
     display: flex;
     align-items: center;
@@ -110,6 +124,70 @@
     width: auto;
     border: 1px solid #ffffff3b;
     box-sizing: content-box;
+  }
+  /* A self-dismissing greeting for the three international locations. */
+  .new-year-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    padding: clamp(1rem, 5vw, 4rem);
+    background: #08090dbd;
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+    animation: greeting-fade 10s ease both;
+  }
+  .new-year-popup__card {
+    display: grid;
+    justify-items: center;
+    gap: clamp(.65rem, 2vmin, 1.5rem);
+    width: min(100%, 920px);
+    padding: clamp(1.5rem, 6vmin, 5rem) clamp(1rem, 3vw, 3rem);
+    background: radial-gradient(ellipse at top, #38291c, #141117 76%);
+    border: 1px solid #d9ad69;
+    box-shadow: 0 0 70px #0008, inset 0 0 3rem #d9ad691a;
+    text-align: center;
+    animation: greeting-rise 10s ease both;
+  }
+  .new-year-popup .city-flag {
+    height: clamp(24px, 5vmin, 52px);
+    width: auto;
+  }
+  .new-year-popup__title {
+    margin: 0;
+    font: 700 clamp(1.15rem, 4.2vw, 4.3rem)/1.3 "Lulo Clean", system-ui, sans-serif;
+    color: #ffdc9b;
+  }
+  .new-year-popup__city {
+    margin: 0;
+    font: 500 clamp(.85rem, 2.2vw, 2.2rem)/1.45 "Lulo Clean", system-ui, sans-serif;
+    color: #f8eed9;
+    text-transform: uppercase;
+  }
+  @keyframes greeting-fade {
+    0%, 100% { opacity: 0; }
+    6%, 92% { opacity: 1; }
+  }
+  @keyframes greeting-rise {
+    0% { transform: translateY(14px) scale(.96); }
+    6%, 92% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-8px) scale(.98); }
+  }
+  @media (max-width: 620px) {
+    main {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+      padding: 2vmin .8rem;
+    }
+    .manila-clock .digits { font-size: clamp(1.5rem, 12vw, 4rem); }
+    .digits { font-size: clamp(1.1rem, 8vw, 2.75rem); }
+    h1 { font-size: clamp(1.1rem, 4.5vw, 2rem); }
+    figcaption { font-size: clamp(.65rem, 2.4vw, 1rem); }
+    .manila-clock figcaption { font-size: clamp(.75rem, 3vw, 1.2rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .new-year-popup, .new-year-popup__card { animation: none; }
   }
   :fullscreen { cursor: none; }
 </style>
@@ -125,10 +203,10 @@
 </main>
 <script>
   const cities = [
-    ['Nobu Sydney', 'Australia/Sydney'],
-    ['Nobu Tokyo', 'Asia/Tokyo'],
-    ['Nobu Manila', 'Asia/Manila'],
-    ['Nobu Bangkok', 'Asia/Bangkok']
+    ['Nobu Manila', 'Asia/Manila', 'Manila, Philippines'],
+    ['Nobu Sydney', 'Australia/Sydney', 'Sydney, Australia'],
+    ['Nobu Tokyo', 'Asia/Tokyo', 'Tokyo, Japan'],
+    ['Nobu Bangkok', 'Asia/Bangkok', 'Bangkok, Thailand']
   ];
   const flags = {
     'Australia/Sydney': `<svg class="city-flag" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" width="120" height="60" aria-hidden="true" focusable="false">
@@ -160,8 +238,10 @@
   const display = document.querySelector('main');
   const turn = Math.PI * 2;
 
-  const clocks = cities.map(([city, timeZone]) => {
+  const clocks = cities.map(([city, timeZone, location]) => {
     const figure = document.createElement('figure');
+    const isManila = timeZone === 'Asia/Manila';
+    if (isManila) figure.classList.add('manila-clock');
     const caption = document.createElement('figcaption');
     const digits = document.createElement('time');
     digits.className = 'digits';
@@ -175,7 +255,7 @@
     const formatter = new Intl.DateTimeFormat('en-GB', {
       timeZone, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
     });
-    return { figure, digits, formatter };
+    return { figure, digits, formatter, timeZone, location, isManila };
   });
 
   function launchFireworks() {
@@ -187,7 +267,7 @@
     if (!ctx) return;
     display.after(canvas);
 
-    const palette = ['#ffe3aa', '#fff5dc', '#dfad61', '#f7d7a2'];
+    const palette = ['#ff416c', '#ff983d', '#ffdf45', '#68e89a', '#21d7ff', '#6d86ff', '#c784ff', '#ff70d7'];
     const duration = 15000;
     const rockets = Array.from({ length: 15 }, (_, index) => ({
       left: .10 + ((index * 4) % 9) * .10,
@@ -197,6 +277,7 @@
       sparks: Array.from({ length: 80 }, (_, spark) => ({
         angle: (spark + Math.random()) / 80 * turn,
         shimmer: Math.random() * turn,
+        color: palette[(index + (spark % 5 === 0 ? 3 : 0)) % palette.length],
         trail: .025 + Math.random() * .08,
         speed: .43 + Math.random() * .57
       }))
@@ -245,7 +326,6 @@
           ctx.fill();
         }
 
-        ctx.strokeStyle = rocket.color;
         ctx.lineWidth = 2.2;
         for (const spark of rocket.sparks) {
           const dx = Math.cos(spark.angle) * spark.speed;
@@ -254,13 +334,14 @@
           const sparkY = y + dy * spread + gravity;
           const trail = scale * spark.trail * (1 - progress * .65);
           const twinkle = .65 + .35 * Math.sin(burstAge / 85 + spark.shimmer);
-          ctx.globalAlpha = brightness * twinkle * .65;
+          ctx.globalAlpha = brightness * twinkle * .85;
+          ctx.strokeStyle = spark.color;
           ctx.beginPath();
           ctx.moveTo(sparkX - dx * trail, sparkY - dy * trail - gravity * .14);
           ctx.lineTo(sparkX, sparkY);
           ctx.stroke();
 
-          ctx.fillStyle = '#fff2cf';
+          ctx.fillStyle = spark.color;
           ctx.globalAlpha = brightness * (.65 + .35 * twinkle);
           const size = 1.2 + 2.4 * (1 - progress);
           ctx.fillRect(sparkX, sparkY, size, size);
@@ -278,7 +359,7 @@
     const layer = document.createElement('div');
     layer.className = 'confetti';
     layer.setAttribute('aria-hidden', 'true');
-    const colors = ['#ffe3aa', '#f7e9cf', '#d3a65d', '#faf4e7', '#b7894b', '#e5c690'];
+    const colors = ['#ff416c', '#ff983d', '#ffdf45', '#68e89a', '#21d7ff', '#6d86ff', '#c784ff', '#ff70d7', '#ffffff'];
 
     const pieces = 864;
     for (let index = 0; index < pieces; index++) {
@@ -303,50 +384,62 @@
     launchFireworks();
   }
 
-  let highlightedClock;
-  let rehearsalStartedAt;
-  const rehearsalStep = 2000;
-  const highlightTarget = 0;
+  let activeGreeting;
+  const greetingDuration = 10000;
 
-  function runRehearsal() {
-    rehearsalStartedAt = Date.now();
-    updateClocks(new Date(rehearsalStartedAt));
-    launchCelebration();
+  function showNewYearGreeting(clock) {
+    // Clear any earlier greeting if a rehearsal key is pressed again.
+    activeGreeting?.remove();
+    const overlay = document.createElement('div');
+    overlay.className = 'new-year-popup';
+    overlay.setAttribute('role', 'status');
+    overlay.setAttribute('aria-live', 'polite');
+
+    const card = document.createElement('div');
+    card.className = 'new-year-popup__card';
+    const flag = document.createElement('div');
+    flag.innerHTML = flags[clock.timeZone];
+    const title = document.createElement('p');
+    title.className = 'new-year-popup__title';
+    title.textContent = 'Happy New Year';
+    const location = document.createElement('p');
+    location.className = 'new-year-popup__city';
+    location.textContent = clock.location;
+    card.append(flag, title, location);
+    overlay.append(card);
+    display.after(overlay);
+    activeGreeting = overlay;
+    setTimeout(() => {
+      overlay.remove();
+      if (activeGreeting === overlay) activeGreeting = undefined;
+    }, greetingDuration);
+  }
+
+  function celebrateMidnight(clock) {
+    if (clock.isManila) {
+      // Keep Manila's celebration free from any international popup.
+      activeGreeting?.remove();
+      activeGreeting = undefined;
+      launchCelebration();
+    } else {
+      showNewYearGreeting(clock);
+    }
   }
 
   function updateClocks(now) {
     const minuteId = Math.floor(now.getTime() / 60000);
-    let nextClock;
-    let shortestWait = Infinity;
     for (const clock of clocks) {
       const time = clock.formatter.format(now);
       clock.digits.textContent = time;
       clock.digits.dateTime = time;
 
-      const [hour, minute, second] = time.split(':').map(Number);
-      const secondsToday = hour * 3600 + minute * 60 + second;
-      const wait = (highlightTarget - secondsToday + 86400) % 86400;
-      if (wait < shortestWait) {
-        shortestWait = wait;
-        nextClock = clock;
-      }
-
-      if (secondsToday >= highlightTarget && secondsToday < highlightTarget + 60 && clock.playedMinute !== minuteId) {
+      const [hour, minute] = time.split(':').map(Number);
+      // Trigger once per local midnight, including if the tab opens
+      // or wakes during the first minute after midnight.
+      if (hour === 0 && minute === 0 && clock.playedMinute !== minuteId) {
         clock.playedMinute = minuteId;
-        rehearsalStartedAt = undefined;
-        launchCelebration();
+        celebrateMidnight(clock);
       }
-    }
-    if (rehearsalStartedAt !== undefined) {
-      const index = Math.floor((now.getTime() - rehearsalStartedAt) / rehearsalStep);
-      if (index >= 0 && index < clocks.length) nextClock = clocks[index];
-      else rehearsalStartedAt = undefined;
-    }
-
-    if (highlightedClock !== nextClock) {
-      highlightedClock?.figure.classList.remove('next-cue');
-      nextClock?.figure.classList.add('next-cue');
-      highlightedClock = nextClock;
     }
   }
 
@@ -368,7 +461,12 @@
     if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
     const key = event.key.toLowerCase();
     if (key === 'f') enterFullscreen();
-    if (key === 't') runRehearsal();
+    // Rehearsal shortcuts: T = Manila fireworks and confetti;
+    // 1 = Sydney, 2 = Tokyo, 3 = Bangkok greeting.
+    if (key === 't') celebrateMidnight(clocks[0]);
+    if (key === '1') celebrateMidnight(clocks[1]);
+    if (key === '2') celebrateMidnight(clocks[2]);
+    if (key === '3') celebrateMidnight(clocks[3]);
   });
   display.addEventListener('dblclick', enterFullscreen);
   tick();
