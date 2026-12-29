@@ -45,3 +45,7 @@ International New Year greetings automatically disappear after 10 seconds.
 3. Press F to enter fullscreen mode.
 4. Use the keyboard shortcuts to test the celebration effects.
 5. Keep the browser open throughout the event.
+
+## Live Display
+
+https://louyzabelvillarino.github.io/anobunewyear2027/
